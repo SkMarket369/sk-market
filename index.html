@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SK Market | Smart Stock & IPO Dashboard</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17253b;--line:#263650;--txt:#eaf1fb;--muted:#9aabc2;--green:#24c78a;--red:#ff6577;--gold:#f4c66a;--blue:#68b7ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#09111e,#101c30);color:var(--txt);font:15px system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{padding:20px clamp(16px,4vw,42px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#1cc98a,#2878d7);display:grid;place-items:center;font-weight:900;color:#061526}.brand h1{font-size:20px;margin:0}.brand small{color:var(--muted)}
+.pill{border:1px solid #775f2a;background:#352b18;color:#f5d58a;padding:7px 11px;border-radius:30px;font-size:12px}
+main{max-width:1440px;margin:auto;padding:22px clamp(12px,3vw,32px) 50px}
+.notice{background:#302818;border:1px solid #66532a;color:#f7d995;padding:12px 15px;border-radius:12px;margin-bottom:18px;font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;padding:4px 0 16px}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 14px;border-radius:10px;cursor:pointer}.tab.active{background:#1c3b45;color:#8df0c4;border-color:#24785e}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.metric,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.metric small,.muted{color:var(--muted)}.metric strong{display:block;font-size:25px;margin-top:7px}.metric .up{color:var(--green)}.metric .down{color:var(--red)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 12px}.sectionhead h2{font-size:18px;margin:0}.sub{font-size:12px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;min-width:680px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600;background:#101a2b}tr:hover td{background:#17253b}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
+button.action{border:1px solid #315b78;background:#18344d;color:#b8e1ff;padding:7px 10px;border-radius:8px;cursor:pointer}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}.chartbox{height:320px;background:#0c1626;border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;place-items:center;color:var(--muted);text-align:center}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.chip{font-size:12px;padding:6px 9px;border-radius:8px;background:#1b2b42;color:#b9cbe1;border:1px solid var(--line)}
+.stars{color:var(--gold);letter-spacing:2px}.ipoitem{padding:14px 0;border-bottom:1px solid var(--line)}.ipoitem:last-child{border:0}
+footer{margin-top:24px;color:var(--muted);font-size:12px;line-height:1.7}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.metric{padding:12px}.metric strong{font-size:20px}header{align-items:flex-start}.brand h1{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">SK</div><div><h1>SK MARKET</h1><small>Smart Stock & IPO Analysis Dashboard</small></div></div><div class="pill">● DEMO MODE · Live API जोडलेले नाही</div></header>
+<main>
+<div class="notice"><b>महत्त्वाची सूचना:</b> सध्या दिसणारे शेअर, भाव, Delivery %, Volume आणि Option Chain हे केवळ नमुना (Demo) आकडे आहेत. प्रत्यक्ष ट्रेडिंग निर्णयासाठी वापरू नका. Live डेटा API जोडल्यावरच अद्ययावत आकडे दिसतील.</div>
+<nav>
+<button class="tab active" data-tab="home">Overview</button><button class="tab" data-tab="delivery">Delivery Scanner</button><button class="tab" data-tab="fo">F&O Volume</button><button class="tab" data-tab="chart">Advanced Chart</button><button class="tab" data-tab="option">Option Chain</button><button class="tab" data-tab="eod">EOD Analysis</button><button class="tab" data-tab="ipo">IPO Research</button>
+</nav>
+<section class="panel active" id="home">
+<div class="grid">
+<div class="metric"><small>Delivery 70% पेक्षा जास्त</small><strong class="up">03</strong><small>Demo stocks</small></div>
+<div class="metric"><small>Delivery 30% पेक्षा कमी</small><strong class="down">02</strong><small>Demo stocks</small></div>
+<div class="metric"><small>F&O Volume Spike</small><strong>04</strong><small>24 EMA पेक्षा जास्त · Demo</small></div>
+<div class="metric"><small>IPO Window</small><strong>8 दिवस</strong><small>आजपासून पुढील 8 दिवस</small></div>
+</div>
+<div class="sectionhead"><h2>आजचा Market Snapshot</h2><span class="sub">डेटा स्रोत जोडलेला नाही · नमुना दृश्य</span></div>
+<div class="grid">
+<div class="metric"><small>NIFTY 50</small><strong>—</strong><small>Live API प्रतीक्षेत</small></div><div class="metric"><small>BANK NIFTY</small><strong>—</strong><small>Live API प्रतीक्षेत</small></div><div class="metric"><small>Market Status</small><strong class="gold">Demo</strong><small>स्वयंचलित अपडेट नाही</small></div><div class="metric"><small>Last Refresh</small><strong style="font-size:17px">—</strong><small>API जोडल्यावर दिसेल</small></div>
+</div>
+<div class="sectionhead"><h2>मुख्य विभाग</h2><span class="sub">विभाग उघडण्यासाठी वरचे Tabs वापरा</span></div>
+<div class="chips"><span class="chip">Delivery Scanner</span><span class="chip">F&O Volume vs 24 EMA</span><span class="chip">RSI · MACD · 9 EMA · 21 EMA</span><span class="chip">Option Chain · OI · PCR</span><span class="chip">IPO Rating · GMP · PDF</span></div>
+</section>
+<section class="panel" id="delivery">
+<div class="sectionhead"><h2>Delivery Percentage Scanner</h2><span class="sub">Daily delivery · नमुना आकडे</span></div>
+<div class="two"><div class="card"><h3 class="green">High Delivery ≥ 70%</h3><div class="tablewrap"><table><thead><tr><th>शेअर</th><th>LTP (₹)</th><th>बदल</th><th>Delivery %</th><th></th></tr></thead><tbody>
+<tr><td>ABC DEMO</td><td>125.40</td><td class="green">+1.8%</td><td class="green">78.4%</td><td><button class="action" onclick="openStock('ABC DEMO')">Chart / Chain</button></td></tr>
+<tr><td>XYZ DEMO</td><td>842.10</td><td class="green">+0.6%</td><td class="green">73.2%</td><td><button class="action" onclick="openStock('XYZ DEMO')">Chart / Chain</button></td></tr>
+<tr><td>PQR DEMO</td><td>56.80</td><td class="red">-0.4%</td><td class="green">71.1%</td><td><button class="action" onclick="openStock('PQR DEMO')">Chart / Chain</button></td></tr>
+</tbody></table></div></div>
+<div class="card"><h3 class="red">Low Delivery ≤ 30%</h3><div class="tablewrap"><table><thead><tr><th>शेअर</th><th>LTP (₹)</th><th>बदल</th><th>Delivery %</th><th></th></tr></thead><tbody>
+<tr><td>LMN DEMO</td><td>214.50</td><td class="red">-1.2%</td><td class="red">24.8%</td><td><button class="action" onclick="openStock('LMN DEMO')">Chart / Chain</button></td></tr>
+<tr><td>RST DEMO</td><td>1,024.00</td><td class="green">+0.2%</td><td class="red">28.6%</td><td><button class="action" onclick="openStock('RST DEMO')">Chart / Chain</button></td></tr>
+</tbody></table></div></div></div>
+<p class="sub">टीप: NSE/BSE च्या अधिकृत delivery files मधून daily delivery quantity ÷ traded quantity × 100 काढून हा scanner तयार होईल.</p>
+</section>
+<section class="panel" id="fo">
+<div class="sectionhead"><h2>F&O Unusual Volume Scanner</h2><span class="sub">आजचा Volume ÷ 24-day Volume EMA · Demo</span></div>
+<div class="tablewrap"><table><thead><tr><th>Stock</th><th>आजचा Volume</th><th>24 EMA</th><th>Ratio</th><th>Signal</th><th></th></tr></thead><tbody>
+<tr><td>FNO DEMO A</td><td>82.4 लाख</td><td>31.0 लाख</td><td>2.66x</td><td class="green">High Volume</td><td><button class="action" onclick="openStock('FNO DEMO A')">Chart</button></td></tr>
+<tr><td>FNO DEMO B</td><td>45.2 लाख</td><td>24.1 लाख</td><td>1.88x</td><td class="green">High Volume</td><td><button class="action" onclick="openStock('FNO DEMO B')">Chart</button></td></tr>
+</tbody></table></div><p class="sub">Default filter 1.5x ठेवण्याचा प्रस्ताव; हा threshold सेटिंगमध्ये बदलता येईल.</p>
+</section>
+<section class="panel" id="chart">
+<div class="sectionhead"><h2 id="chartTitle">Advanced Chart · ABC DEMO</h2><span class="sub">चार्ट इंजिन व Live candles API जोडल्यावर सक्षम होईल</span></div>
+<div class="chips"><span class="chip">1D</span><span class="chip">1W</span><span class="chip">1M</span><span class="chip">5m</span><span class="chip">15m</span><span class="chip">1h</span></div>
+<div class="chartbox"><div><b>Advanced Candlestick Chart</b><p>इथे Candles, 9 EMA, 21 EMA, Volume, RSI आणि MACD दिसतील.</p><p>Editable indicators आणि drawing tools साठी chart library जोडली जाईल.</p></div></div>
+<div class="chips"><span class="chip">☑ 9 EMA</span><span class="chip">☑ 21 EMA</span><span class="chip">☑ Volume</span><span class="chip">☑ RSI (14)</span><span class="chip">☑ MACD (12,26,9)</span></div>
+</section>
+<section class="panel" id="option">
+<div class="sectionhead"><h2 id="optionTitle">Option Chain · ABC DEMO</h2><span class="sub">नमुना डेटा · Live NSE F&O feed नाही</span></div>
+<div class="grid"><div class="metric"><small>Spot</small><strong>—</strong></div><div class="metric"><small>PCR</small><strong>—</strong></div><div class="metric"><small>Max Pain</small><strong>—</strong></div><div class="metric"><small>Expiry</small><strong>—</strong></div></div>
+<div class="tablewrap"><table><thead><tr><th>CE OI</th><th>CE Volume</th><th>Strike</th><th>PE Volume</th><th>PE OI</th></tr></thead><tbody>
+<tr><td>12.4L</td><td>3.2L</td><td class="green">Support · 100</td><td>4.8L</td><td>18.1L</td></tr><tr><td>10.1L</td><td>2.7L</td><td>105</td><td>2.2L</td><td>9.6L</td></tr><tr><td>21.3L</td><td>5.1L</td><td class="red">Resistance · 110</td><td>1.4L</td><td>6.2L</td></tr>
+</tbody></table></div><p class="sub">Major Support हिरव्या रंगात व Major Resistance लाल रंगात दाखवले जातील. OI build-up आणि change-in-OI नुसार levels काढले जातील.</p>
+</section>
+<section class="panel" id="eod">
+<div class="sectionhead"><h2>End of Day Analysis</h2><span class="sub">Market close नंतर तयार होणारा रिपोर्ट</span></div>
+<div class="card"><h3>पुढील दिवसाचा Trading Plan</h3><p class="muted">Live EOD data जोडल्यावर प्रत्येक शेअरसाठी Trend, Support, Resistance, Volume Confirmation, RSI/MACD स्थिती आणि संभाव्य Entry / Stop Loss / Target दाखवले जातील.</p><div class="chips"><span class="chip">Bullish Watchlist</span><span class="chip">Bearish Watchlist</span><span class="chip">Breakout Watch</span><span class="chip">Breakdown Watch</span><span class="chip">Risk / Reward</span></div></div>
+</section>
+<section class="panel" id="ipo">
+<div class="sectionhead"><h2>IPO Research · पुढील 8 दिवस</h2><button class="action" onclick="window.print()">PDF / Print</button></div>
+<div class="notice">सध्याच्या Demo मध्ये IPO नावे भरलेली नाहीत. अधिकृत NSE/BSE issue dates जोडल्यावर चालू व आगामी IPO आपोआप दिसतील. GMP हा अनधिकृत अंदाज म्हणून वेगळा दाखवला जाईल.</div>
+<div class="tablewrap"><table><thead><tr><th>कंपनी</th><th>बाजार</th><th>Open</th><th>Close</th><th>Price Band</th><th>Issue Size</th><th>GMP</th><th>Rating</th></tr></thead><tbody><tr><td colspan="8" style="text-align:center;color:#9aabc2;padding:24px">Live IPO feed जोडण्याच्या प्रतीक्षेत · कोणताही बनावट IPO डेटा दाखवलेला नाही.</td></tr></tbody></table></div>
+<div class="card" style="margin-top:14px"><h3>प्रत्येक IPO च्या कंपनीनुसार सविस्तर Tabs</h3><p class="muted">Business model · Promoters · Financial statements · PE/PB/ROE/ROCE · Debt/Equity · Valuation · GMP history · Anchor investors · Lock-in expiry · Pros & Cons · Apply / Avoid विश्लेषण · PDF Report.</p></div>
+<div class="ipoitem"><b>अधिकृत IPO माहिती</b><p><a href="https://www.nseindia.com/market-data/all-upcoming-issues-ipo" target="_blank" rel="noreferrer">NSE Upcoming Issues</a> · <a href="https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx?id=1&Type=p" target="_blank" rel="noreferrer">BSE Public Issues</a> · <a href="https://www.sebi.gov.in/Curation_Links_for_Securities_Market_Data.html" target="_blank" rel="noreferrer">SEBI Data Links</a></p></div>
+</section>
+<footer>SK Market Prototype v0.1 · मोबाइल आणि Laptop साठी Responsive · Demo values are illustrative only. Live market data, automatic refresh, chart engine, secure API backend, IPO research automation आणि PDF report generation हे पुढील integration टप्प्यात जोडणे आवश्यक आहे. ही प्रणाली गुंतवणूक सल्ला नाही.</footer>
+</main>
+<script>
+const tabs=document.querySelectorAll('.tab'),panels=document.querySelectorAll('.panel');
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));panels.forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
+function openStock(name){document.getElementById('chartTitle').textContent='Advanced Chart · '+name;document.getElementById('optionTitle').textContent='Option Chain · '+name;tabs.forEach(x=>x.classList.remove('active'));panels.forEach(x=>x.classList.remove('active'));document.querySelector('[data-tab="chart"]').classList.add('active');document.getElementById('chart').classList.add('active');}
+</script>
+</body></html>
